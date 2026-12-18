@@ -41,3 +41,7 @@ To regenerate the social image on Windows, run `./tools/generate-social-preview.
 ## Live websites
 
 The Live websites section links to Ramchand City Developers, Rabbit Food Delivery and Rabbit Karaikal. The Ramchand City entry credits the freelance collaboration with V Kode Infotech, Trichy. Both Rabbit entries are identified as freelance projects.
+
+## Public CV
+
+The hero links to `Mohamed-Ijazudeen-CV.pdf`, a public version of the CV with professional contact links. Update the PDF when experience or contact information changes. Personal phone and location details are omitted.
