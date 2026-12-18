@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ijaz-dev.vercel.app/sitemap.xml

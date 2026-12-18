@@ -1,63 +1,220 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Ijaz — Senior Software Developer specializing in Odoo, Laravel, PHP, Python, APIs, PostgreSQL, CI/CD and cloud deployments." />
-  <meta name="theme-color" content="#0b1020" />
-  <title>Ijaz | Senior Software Developer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ijaz is a senior backend developer with 4+ years of experience in Laravel, PHP, Python, Odoo, REST APIs and business integrations. Explore his portfolio.">
+  <meta name="theme-color" content="#f6f5ef">
+  <title>Ijaz | Senior Laravel &amp; Python Backend Developer</title>
+  <link rel="canonical" href="https://ijaz-dev.vercel.app/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Ijaz.dev">
+  <meta property="og:title" content="Ijaz | Senior Laravel &amp; Python Backend Developer">
+  <meta property="og:description" content="Backend development, Odoo ERP and REST API integrations. Explore Ijaz’s selected projects and engineering experience.">
+  <meta property="og:url" content="https://ijaz-dev.vercel.app/">
+  <meta property="og:image" content="https://ijaz-dev.vercel.app/og-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ijaz.dev portfolio for a senior backend developer">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ijaz | Senior Backend Developer">
+  <meta name="twitter:description" content="Laravel, Python, Odoo and REST API integration projects by Ijaz.">
+  <meta name="twitter:image" content="https://ijaz-dev.vercel.app/og-preview.png">
+  <meta name="twitter:image:alt" content="Ijaz.dev portfolio for a senior backend developer">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "@id": "https://ijaz-dev.vercel.app/#profile",
+    "url": "https://ijaz-dev.vercel.app/",
+    "mainEntity": {
+      "@type": "Person",
+      "@id": "https://ijaz-dev.vercel.app/#ijaz",
+      "name": "Ijaz",
+      "alternateName": "ijazdcm",
+      "url": "https://ijaz-dev.vercel.app/",
+      "jobTitle": "Senior Backend Developer",
+      "description": "Backend developer working with Laravel, PHP, Python, Odoo and REST API integrations.",
+      "sameAs": [
+        "https://github.com/ijazdcm",
+        "https://www.linkedin.com/in/mohamed-ijazudeen-33235619"
+      ],
+      "knowsAbout": ["Laravel", "PHP", "Python", "Odoo", "REST APIs", "PostgreSQL", "WordPress", "SEO"]
+    }
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
   <script defer src="script.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <nav class="navbar container" aria-label="Primary navigation">
-      <a class="logo" href="#home" aria-label="Ijaz home">ijaz<span>.dev</span></a>
-      <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
-      <ul class="nav-links" id="nav-links">
-        <li><a href="#about">About</a></li><li><a href="#expertise">Expertise</a></li><li><a href="#projects">Projects</a></li><li><a href="#contact">Contact</a></li>
-      </ul>
-      <button id="theme-toggle" class="theme-btn" aria-label="Toggle theme" title="Toggle theme">☾</button>
-    </nav>
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <div class="shell header-inner">
+      <a class="brand" href="#home" aria-label="Ijaz home"><span class="brand-mark" aria-hidden="true">i.</span><span>Ijaz<span class="brand-dot">.</span>dev</span></a>
+      <nav aria-label="Main navigation">
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
+        <div class="navigation" id="navigation">
+          <a href="#work">Selected work</a>
+          <a href="#expertise">Expertise</a>
+          <a href="#questions">FAQs</a>
+          <a class="nav-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a>
+        </div>
+      </nav>
+      <button class="theme-button" type="button" aria-label="Switch to dark theme" title="Switch theme">◐</button>
+    </div>
   </header>
-
-  <main>
-    <section id="home" class="hero">
-      <div class="hero-grid" aria-hidden="true"></div>
-      <div class="container hero-content">
-        <p class="eyebrow">SENIOR SOFTWARE DEVELOPER</p>
-        <h1>Building reliable software for <span>real business problems.</span></h1>
-        <p class="hero-copy">I design and build backend systems, ERP solutions, API integrations and deployment pipelines — with a strong focus on Odoo, Laravel, PHP, Python and PostgreSQL.</p>
-        <div class="hero-actions"><a class="btn btn-primary" href="#projects">View selected work</a><a class="btn btn-secondary" href="mailto:ijazdcm007@gmail.com">Let's talk</a></div>
-        <div class="hero-meta"><span>Backend & ERP</span><span>API Integrations</span><span>CI/CD & Cloud</span></div>
+  <main id="main">
+    <section class="hero shell" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> Ijaz · Senior backend developer</p>
+        <h1>Business systems,<br><span>built to work.</span></h1>
+        <p class="intro">I’m Ijaz, a backend developer with 4+ years of experience building Laravel applications, Odoo solutions and API integrations.</p>
+        <div class="actions">
+          <a class="button primary" href="#work">Explore my work <span aria-hidden="true">↘</span></a>
+          <a class="button secondary" href="mailto:ijazdcm007@gmail.com">Email me <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-tags" aria-label="Core technologies"><span>Laravel</span><span>Python</span><span>Odoo</span><span>PostgreSQL</span></div>
+      </div>
+      <div class="system-visual mascot-scene" role="img" aria-label="A friendly floating 3D-style developer robot with a small cube companion and orbiting code symbols">
+        <div class="visual-top" aria-hidden="true"><span><i></i><i></i><i></i></span><span>Developer studio</span></div>
+        <svg class="mascot-art" viewBox="40 23 405 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="shell-shade" x1="0" y1="0" x2=".85" y2="1">
+              <stop stop-color="#fffef0"/><stop offset=".42" stop-color="#d4edcf"/><stop offset=".78" stop-color="#87ba9a"/><stop offset="1" stop-color="#477d68"/>
+            </linearGradient>
+            <linearGradient id="edge-shade" x1="0" y1="0" x2="1" y2="1">
+              <stop stop-color="#b7dfba"/><stop offset="1" stop-color="#376956"/>
+            </linearGradient>
+            <linearGradient id="visor-shade" x1="0" y1="0" x2=".7" y2="1">
+              <stop stop-color="#37644e"/><stop offset=".45" stop-color="#18392e"/><stop offset="1" stop-color="#0b211c"/>
+            </linearGradient>
+            <linearGradient id="mint-shade" x1="0" y1="0" x2="1" y2="1">
+              <stop stop-color="#e3ffd9"/><stop offset=".5" stop-color="#8cdaaa"/><stop offset="1" stop-color="#3f9874"/>
+            </linearGradient>
+            <radialGradient id="floor-shadow">
+              <stop stop-color="#061b13" stop-opacity=".65"/><stop offset="1" stop-color="#061b13" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <ellipse cx="247" cy="304" rx="111" ry="19" fill="url(#floor-shadow)"/>
+          <g class="orbit-lines" fill="none" stroke="#b1e3bb" stroke-opacity=".25">
+            <ellipse cx="240" cy="171" rx="194" ry="81" transform="rotate(-22 240 171)" stroke-dasharray="4 7"/>
+            <path d="M59 223 Q145 284 294 244" stroke-width="1.5"/>
+          </g>
+          <g class="float-symbol symbol-code" transform="translate(53 99) rotate(-12)">
+            <rect x="3" y="5" width="57" height="42" rx="12" fill="#285744"/>
+            <rect width="57" height="42" rx="12" fill="url(#mint-shade)" stroke="#c4f1c6"/>
+            <text x="28.5" y="27" text-anchor="middle" fill="#174333" font-family="monospace" font-weight="bold" font-size="18">&lt;/&gt;</text>
+          </g>
+          <g class="float-symbol symbol-spark" fill="#d3f6b5">
+            <path d="M360 48 l3 10 10 3 -10 3 -3 10 -3 -10 -10 -3 10 -3z"/>
+            <path d="M91 242 l2 7 7 2 -7 2 -2 7 -2 -7 -7 -2 7 -2z"/>
+          </g>
+          <g class="robot-float">
+            <g transform="rotate(-7 239 165)">
+              <path d="M229 72 L223 47" stroke="#79ae8b" stroke-width="7" stroke-linecap="round"/>
+              <circle cx="222" cy="43" r="9" fill="url(#mint-shade)" stroke="#c1eac4" stroke-width="1.5"/>
+              <path d="M191 199 Q172 207 166 233 Q164 243 176 246 Q188 247 195 224" fill="url(#edge-shade)" stroke="#6a9d80" stroke-width="2"/>
+              <path d="M282 198 Q307 205 315 225 Q321 239 308 244 Q295 247 286 224" fill="url(#shell-shade)" stroke="#6a9d80" stroke-width="2"/>
+              <ellipse cx="238" cy="227" rx="48" ry="53" fill="url(#shell-shade)" stroke="#82ae90" stroke-width="2"/>
+              <ellipse cx="238" cy="222" rx="24" ry="20" fill="url(#edge-shade)"/>
+              <path d="M229 219 l-6 5 6 5 M247 219 l6 5 -6 5 M241 216 l-5 16" fill="none" stroke="#d9f9d5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="151" y="113" width="25" height="43" rx="12" fill="url(#edge-shade)"/>
+              <rect x="303" y="111" width="23" height="43" rx="11" fill="url(#edge-shade)"/>
+              <rect x="164" y="72" width="153" height="119" rx="40" fill="url(#shell-shade)" stroke="#b9d9ae" stroke-width="2"/>
+              <path d="M180 100 Q191 79 224 79" fill="none" stroke="#ffffed" stroke-opacity=".75" stroke-width="4" stroke-linecap="round"/>
+              <rect x="176" y="98" width="129" height="73" rx="25" fill="url(#visor-shade)" stroke="#67977a" stroke-width="2"/>
+              <path d="M185 112 Q210 98 257 105" fill="none" stroke="#a8dfb7" stroke-opacity=".18" stroke-width="5" stroke-linecap="round"/>
+              <ellipse cx="209" cy="130" rx="7" ry="12" fill="#bcf6b8"/>
+              <ellipse cx="270" cy="130" rx="7" ry="12" fill="#bcf6b8"/>
+              <path d="M229 144 Q239 154 250 144" fill="none" stroke="#adf3ac" stroke-width="3.5" stroke-linecap="round"/>
+              <ellipse cx="190" cy="146" rx="7" ry="3" fill="#80c795" opacity=".6"/>
+              <ellipse cx="288" cy="146" rx="7" ry="3" fill="#80c795" opacity=".6"/>
+            </g>
+          </g>
+          <g class="cube-float" transform="translate(356 190) rotate(9)">
+            <path d="M0 10 L25 0 49 12 24 24z" fill="#e2f6c7"/>
+            <path d="M0 10 L24 24 24 51 0 36z" fill="#8cc99a"/>
+            <path d="M24 24 L49 12 49 38 24 51z" fill="#4b9970"/>
+            <circle cx="7" cy="24" r="2.4" fill="#204f38"/>
+            <circle cx="17" cy="30" r="2.4" fill="#204f38"/>
+          </g>
+          <g class="float-symbol symbol-dot" fill="#a6dfac">
+            <circle cx="395" cy="106" r="4"/><circle cx="122" cy="61" r="3"/>
+          </g>
+        </svg>
+        <div class="visual-bottom" aria-hidden="true"><span>Built with curiosity</span><span>01 / 01</span></div>
       </div>
     </section>
-
-    <section id="about" class="section reveal"><div class="container about-grid"><div><p class="eyebrow">ABOUT</p><h2>Engineering with a product mindset.</h2></div><div class="section-copy"><p>I work across application development and infrastructure: translating business workflows into maintainable software, integrating external services, improving deployment reliability, and extending Odoo for operational needs.</p><p>My strongest work sits where backend engineering, ERP workflows, integrations and automation meet.</p></div></div></section>
-
-    <section id="expertise" class="section section-alt reveal"><div class="container"><div class="section-heading"><p class="eyebrow">EXPERTISE</p><h2>What I build</h2></div><div class="expertise-grid">
-      <article class="info-card"><span class="card-number">01</span><h3>Odoo & ERP</h3><p>Custom modules, CRM workflows, business automation, integrations and production support.</p></article>
-      <article class="info-card"><span class="card-number">02</span><h3>Backend Engineering</h3><p>Laravel and PHP applications, Python services, REST APIs, authentication and PostgreSQL/MySQL systems.</p></article>
-      <article class="info-card"><span class="card-number">03</span><h3>Integrations</h3><p>Banking and fintech APIs, webhooks, third-party services and event-driven business workflows.</p></article>
-      <article class="info-card"><span class="card-number">04</span><h3>DevOps & Delivery</h3><p>GitHub Actions, Azure, Linux, Docker and repeatable multi-environment deployment pipelines.</p></article>
-    </div></div></section>
-
-    <section id="projects" class="section reveal"><div class="container"><div class="section-heading split-heading"><div><p class="eyebrow">SELECTED WORK</p><h2>Projects that show how I think.</h2></div><p>Public repositories are linked where source code can be shared; production/client work is described without exposing proprietary code.</p></div>
-      <div class="projects-grid">
-        <article class="project-card featured"><div class="project-top"><span class="project-type">ERP / AUTOMATION</span><span class="project-index">01</span></div><h3>Odoo CRM Automation</h3><p>Custom CRM modules, VOIP webhook handlers and automation designed to reduce repetitive manual workflows.</p><div class="tags"><span>Odoo</span><span>Python</span><span>Webhooks</span><span>Automation</span></div><span class="project-private">Private production work</span></article>
-        <article class="project-card"><div class="project-top"><span class="project-type">LOGISTICS / BACKEND</span><span class="project-index">02</span></div><h3>LogisticsPro Backend</h3><p>Laravel backend work for a logistics management platform, including business workflows, database-backed services and SAP integration.</p><div class="tags"><span>Laravel</span><span>PHP</span><span>MySQL</span><span>SAP</span></div><a class="project-link" href="https://github.com/ijazdcm/LogisticsProBackEnd" target="_blank" rel="noopener noreferrer">Inspect repository ↗</a></article>
-        <article class="project-card"><div class="project-top"><span class="project-type">FINTECH / API</span><span class="project-index">03</span></div><h3>Banking API Integration</h3><p>Secure integrations with UK and Indian banking APIs, including webhook-based transaction processing and backend workflows.</p><div class="tags"><span>PHP</span><span>Laravel</span><span>REST APIs</span><span>Webhooks</span></div><span class="project-private">Production / private work</span></article>
-        <article class="project-card"><div class="project-top"><span class="project-type">ENGINEERING / ODOO</span><span class="project-index">04</span></div><h3>Odoo API Request Logger</h3><p>A Chrome extension for capturing Odoo API traffic, inspecting payloads and responses, filtering requests, exporting logs and toggling Odoo debug modes.</p><div class="tags"><span>Odoo</span><span>JavaScript</span><span>Chrome MV3</span><span>Observability</span></div><span class="project-private">Private engineering project</span></article>
+    <section class="section work-section" id="work">
+      <div class="shell">
+        <div class="section-heading"><div><p class="eyebrow">01 / Selected work</p><h2>Projects & case studies</h2></div><p>Examples of backend development, ERP automation and integration work.</p></div>
+        <div class="project-grid">
+          <article class="project featured">
+            <div class="project-meta"><span>ERP / Automation</span><span>01</span></div>
+            <h3>Odoo CRM Automation</h3>
+            <p>Custom CRM modules and VoIP webhook handlers that connect communication events with business workflows.</p>
+            <div class="tags"><span>Odoo</span><span>Python</span><span>Webhooks</span></div>
+            <details><summary>View case study</summary><div class="case-copy"><h4>Engineering focus</h4><p>Connecting VoIP events to CRM records and automating repetitive steps in the sales workflow. Production source is private.</p></div></details>
+          </article>
+          <article class="project">
+            <div class="project-meta"><span>Logistics / Backend</span><span>02</span></div>
+            <h3>LogisticsPro Backend</h3>
+            <p>Laravel backend services for logistics workflows, with database-backed business logic and SAP integration.</p>
+            <div class="tags"><span>Laravel</span><span>PHP</span><span>MySQL</span><span>SAP</span></div>
+            <a class="project-action" href="https://github.com/ijazdcm/LogisticsProBackEnd" target="_blank" rel="noopener noreferrer">View repository <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="project">
+            <div class="project-meta"><span>Fintech / Integration</span><span>03</span></div>
+            <h3>Banking API Integration</h3>
+            <p>Banking API integrations for transaction processing and webhook-driven backend workflows.</p>
+            <div class="tags"><span>Laravel</span><span>PHP</span><span>REST APIs</span></div>
+            <details><summary>View case study</summary><div class="case-copy"><h4>Engineering focus</h4><p>Integrated UK and Indian banking services with application workflows. Client implementation details remain private.</p></div></details>
+          </article>
+          <article class="project">
+            <div class="project-meta"><span>Developer tooling</span><span>04</span></div>
+            <h3>Odoo API Request Logger</h3>
+            <p>A Chrome extension for inspecting Odoo requests and responses, filtering traffic and exporting logs.</p>
+            <div class="tags"><span>JavaScript</span><span>Odoo</span><span>Chrome MV3</span></div>
+            <details><summary>View case study</summary><div class="case-copy"><h4>Engineering focus</h4><p>Built a developer tool to make Odoo API activity easier to inspect during integration work. Source is private.</p></div></details>
+          </article>
+        </div>
       </div>
-    </div></section>
-
-    <section class="section section-alt reveal"><div class="container stack-grid"><div><p class="eyebrow">TECH STACK</p><h2>Tools I use to ship.</h2></div><div class="stack-list"><span>PHP</span><span>Laravel</span><span>Odoo</span><span>Python</span><span>JavaScript</span><span>PostgreSQL</span><span>MySQL</span><span>REST APIs</span><span>Git</span><span>Docker</span><span>Linux</span><span>GitHub Actions</span><span>Azure</span></div></div></section>
-
-    <section id="contact" class="section contact reveal"><div class="container contact-box"><p class="eyebrow">CONTACT</p><h2>Have a system that needs building or fixing?</h2><p>I'm open to backend, ERP, Odoo, fintech integration and software engineering opportunities.</p><div class="contact-actions"><a class="btn btn-primary" href="mailto:ijazdcm007@gmail.com">ijazdcm007@gmail.com</a><a class="text-link" href="https://www.linkedin.com/in/mohamed-ijazudeen-33235619" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a class="text-link" href="https://github.com/ijazdcm" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div></section>
+    </section>
+    <section class="section shell" id="expertise">
+      <div class="section-heading"><div><p class="eyebrow">02 / Expertise</p><h2>What I work with</h2></div><p>From application code to the delivery of business systems.</p></div>
+      <div class="expertise-grid">
+        <article><span class="skill-number">01</span><h3>Backend development</h3><p>Laravel, PHP, Python, PostgreSQL and MySQL.</p></article>
+        <article><span class="skill-number">02</span><h3>REST APIs & integrations</h3><p>REST API development, webhooks, chatbot integrations and third-party services.</p></article>
+        <article><span class="skill-number">03</span><h3>ERP & automation</h3><p>Odoo modules, CRM workflows and business process automation.</p></article>
+        <article><span class="skill-number">04</span><h3>WordPress</h3><p>WordPress development and website management.</p></article>
+        <article><span class="skill-number">05</span><h3>SEO</h3><p>Search engine optimization and on-page improvements.</p></article>
+        <article><span class="skill-number">06</span><h3>Delivery & automation</h3><p>Docker, Linux, Azure, GitHub Actions and CI/CD workflows.</p></article>
+      </div>
+    </section>
+    <section class="section questions-section" id="questions">
+      <div class="shell">
+        <div class="section-heading"><div><p class="eyebrow">03 / Frequently asked questions</p><h2>About my work</h2></div><p>Quick answers for recruiters and engineering teams.</p></div>
+        <div class="questions-grid">
+          <article><h3>Who is Ijaz?</h3><p>I’m a senior backend developer and integration engineer with 4+ years of experience in business applications, API integrations and delivery automation.</p></article>
+          <article><h3>Which technologies does Ijaz work with?</h3><p>My main stack includes Laravel, PHP, Python, Odoo, PostgreSQL and MySQL. I also work with REST APIs, WordPress, SEO, Docker, Azure and GitHub Actions.</p></article>
+          <article><h3>What kind of Laravel and Odoo work has Ijaz done?</h3><p>My selected work includes Laravel services for logistics workflows and SAP integration, plus Odoo CRM modules and VoIP webhook automation.</p></article>
+          <article><h3>Does Ijaz build API integrations?</h3><p>Yes. My experience includes REST APIs, banking service integrations, webhooks and chatbot integrations for business workflows.</p></article>
+          <article><h3>What roles is Ijaz looking for?</h3><p>I’m interested in senior backend roles involving Laravel, Python and API integrations. ERP and Odoo development are also part of my experience.</p></article>
+          <article><h3>How can I contact Ijaz?</h3><p>Email me at <a href="mailto:ijazdcm007@gmail.com">ijazdcm007@gmail.com</a> or connect through <a href="https://www.linkedin.com/in/mohamed-ijazudeen-33235619">LinkedIn</a>. My <a href="https://github.com/ijazdcm">GitHub profile</a> is also available.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="contact-section" id="contact">
+      <div class="shell contact-inner"><div><p class="eyebrow">04 / Contact</p><h2>Let’s talk about your team.</h2><p>Open to senior backend opportunities in Laravel, Python and integrations.</p></div>
+        <div class="contact-links"><a class="button primary" href="mailto:ijazdcm007@gmail.com">Email Ijaz <span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/mohamed-ijazudeen-33235619" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://github.com/ijazdcm" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+      </div>
+    </section>
   </main>
-  <footer><div class="container footer-inner"><span>© 2026 Ijaz</span><span>Backend · ERP · Integrations · DevOps</span></div></footer>
+  <footer class="shell footer"><span>© <span id="year">2026</span> Ijaz</span><a href="#home">Back to top ↑</a></footer>
 </body>
 </html>

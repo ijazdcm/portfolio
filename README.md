@@ -1,60 +1,39 @@
-# Ijaz — Senior Software Developer Portfolio
+# Ijaz — Backend Developer Portfolio
 
-Personal portfolio for **Ijaz**, focused on backend engineering, Odoo/ERP development, API integrations and CI/CD automation.
+A responsive static portfolio for Laravel, Python, Odoo and integration work.
 
-## Positioning
+## Run locally
 
-I build software around real business workflows — from ERP customizations and backend APIs to fintech integrations and automated deployments.
+Open `index.html` in a browser, or serve the directory with:
 
-### Core strengths
-
-- **Odoo / ERP:** custom modules, CRM automation, integrations and production workflows
-- **Backend:** PHP, Laravel, Python, REST APIs
-- **Data:** PostgreSQL, MySQL
-- **DevOps:** Linux, Docker, GitHub Actions, Azure, CI/CD
-- **Integrations:** banking APIs, webhooks and third-party automation
-- **Frontend:** JavaScript and practical UI implementation
-
-## Selected work
-
-| Project | Focus | Stack |
-| --- | --- | --- |
-| Odoo CRM Automation | CRM workflows, VOIP webhooks and automation | Odoo, Python, Webhooks, Zapier |
-| Banking API Integration | Secure transaction and webhook processing | PHP, Laravel, REST APIs |
-| Multi-environment CI/CD | Repeatable application deployments | GitHub Actions, Azure, Linux |
-| Odoo API Request Logger | Integration debugging and observability | Odoo, Python, PostgreSQL |
-
-> Some production work is private or client-owned. This portfolio describes the engineering problem and solution without exposing proprietary source code or credentials.
-
-## Portfolio site
-
-The website in this repository is a lightweight, dependency-free static portfolio built with semantic HTML, CSS and JavaScript.
-
-It includes:
-
-- Responsive layout for desktop and mobile
-- Dark/light theme with persisted preference
-- Accessible mobile navigation
-- Reduced-motion support
-- SEO metadata
-- Selected project and technical-stack sections
-
-## Repository structure
-
-```text
-.
-├── index.html   # Portfolio content and structure
-├── style.css    # Responsive visual system
-├── script.js    # Navigation, theme and reveal interactions
-└── README.md    # Project documentation
+```sh
+python -m http.server 8000
 ```
 
-## Contact
+Then open `http://localhost:8000`.
 
-- **Email:** ijazdcm007@gmail.com
-- **LinkedIn:** https://www.linkedin.com/in/mohamed-ijazudeen-33235619
-- **GitHub:** https://github.com/ijazdcm
+Alternatively, run `node tools/preview-server.js` and open `http://127.0.0.1:8765/`.
 
----
+## Files
 
-Built to communicate engineering experience clearly — not just a list of technologies.
+- `index.html` contains the portfolio content and expandable case studies.
+- `style.css` defines the layout, themes and responsive styles.
+- `script.js` handles the mobile menu and theme preference.
+
+## Updating the portfolio
+
+Edit the project articles in the selected work section of `index.html`. Add verified outcomes, screenshots and public demo links as they become available. Private client work can be described without sharing proprietary details.
+
+The hero includes an original SVG robot and cube companion with CSS animations. Motion is disabled when the visitor requests reduced motion. The site uses no build step or JavaScript dependencies. Google Fonts is optional and system fonts are provided as fallbacks.
+
+## Search and sharing
+
+The homepage includes a descriptive title and description, canonical URL, social sharing metadata and ProfilePage JSON-LD. The root contains `robots.txt`, `sitemap.xml`, a favicon and a 1200 × 630 social preview image.
+
+The canonical address is `https://ijaz-dev.vercel.app/`. If the production domain changes, update the URLs in `index.html`, `robots.txt` and `sitemap.xml`.
+
+The visible FAQ answers common questions about experience, skills, projects and contact details. Keep these answers accurate as your portfolio changes. Google does not require special markup for its generative AI search features.
+
+After deployment, verify the domain in Google Search Console, submit the sitemap and inspect the homepage URL. Search engines decide when to crawl and index the site.
+
+To regenerate the social image on Windows, run `./tools/generate-social-preview.ps1` from this directory.
