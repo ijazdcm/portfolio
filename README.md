@@ -37,3 +37,7 @@ The visible FAQ answers common questions about experience, skills, projects and 
 After deployment, verify the domain in Google Search Console, submit the sitemap and inspect the homepage URL. Search engines decide when to crawl and index the site.
 
 To regenerate the social image on Windows, run `./tools/generate-social-preview.ps1` from this directory.
+
+## Live websites
+
+The Live websites section links to Ramchand City Developers, Rabbit Food Delivery and Rabbit Karaikal. The Ramchand City entry credits the freelance collaboration with V Kode Infotech, Trichy.
