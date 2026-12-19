@@ -1,135 +1,186 @@
-document.documentElement.classList.add('enhanced');
-
-const menuButton = document.querySelector('.menu-button');
-const navigation = document.querySelector('.navigation');
-const themeButton = document.querySelector('.theme-button');
-
-function closeMenu() {
-  navigation.classList.remove('open');
-  menuButton.setAttribute('aria-expanded', 'false');
-  menuButton.textContent = 'Menu';
-}
-
-menuButton.addEventListener('click', () => {
-  const open = navigation.classList.toggle('open');
-  menuButton.setAttribute('aria-expanded', String(open));
-  menuButton.textContent = open ? 'Close' : 'Menu';
-});
-
-navigation.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', closeMenu);
-});
-
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && navigation.classList.contains('open')) {
-    closeMenu();
-    menuButton.focus();
+const projects = [
+  {
+    id: 'odoo', name: 'Odoo CRM Automation', short: 'Odoo CRM', category: 'ERP / Automation',
+    description: 'Custom Odoo CRM modules connect VoIP events and lead capture with sales workflows. Zapier automation reduced manual CRM operations by approximately 40%, and PostgreSQL query tuning reduced ERP response time by approximately 25%. Production source is private.',
+    highlights: ['Connected Gupshup WhatsApp and web chatbots to Odoo APIs.', 'Configured HRM and Website modules for multi-company ERP environments.'],
+    tags: ['Odoo', 'Python', 'PostgreSQL', 'Webhooks']
+  },
+  {
+    id: 'banking', name: 'Banking API Integration', short: 'Banking APIs', category: 'Fintech / Integration',
+    description: 'Integrated UK and Indian banking services into Laravel workflows, including webhook-based processing for thousands of transactions monthly. Client implementation details remain private.',
+    highlights: ['Built transaction processing around bank API events.', 'Delivered backend integration work for financial workflows.'],
+    tags: ['Laravel', 'PHP', 'REST APIs', 'Webhooks']
+  },
+  {
+    id: 'rabbit', name: 'Rabbit Food Delivery', short: 'Rabbit Delivery', category: 'Freelance / Food delivery',
+    description: 'A full-stack food delivery application with a Laravel backend, Flutter mobile app and API connectivity. I worked on the project as a freelancer.',
+    highlights: ['Connected the mobile experience to Laravel REST APIs.', 'The Rabbit Karaikal website is also listed among my live freelance projects.'],
+    tags: ['Laravel', 'Flutter', 'REST APIs'], link: 'https://rabbitfooddelivery.in/', linkLabel: 'Visit live site'
+  },
+  {
+    id: 'city', name: 'Ramchand City Developers', short: 'Ramchand City', category: 'Freelance / Real estate',
+    description: 'A real estate agency website for property developments in Trichy, with CRM and map integrations. Completed as a freelance collaboration with V Kode Infotech, Trichy.',
+    highlights: ['Integrated CRM workflows for property enquiries.', 'Added map integration to the property website.'],
+    tags: ['CRM integration', 'Maps', 'Web development'], link: 'https://ramchandcity.com/', linkLabel: 'Visit live site'
+  },
+  {
+    id: 'logistics', name: 'LogisticsPro Backend', short: 'LogisticsPro', category: 'Logistics / Backend',
+    description: 'Laravel backend services for logistics workflows, with database-backed business logic and SAP integration.',
+    highlights: ['Organized logistics business logic in Laravel services.', 'Used MySQL for application data.'],
+    tags: ['Laravel', 'PHP', 'MySQL', 'SAP'], link: 'https://github.com/ijazdcm/LogisticsProBackEnd', linkLabel: 'View repository'
+  },
+  {
+    id: 'logger', name: 'Odoo API Request Logger', short: 'Odoo API Logger', category: 'Developer tooling',
+    description: 'A Chrome extension for inspecting Odoo requests and responses, filtering traffic and exporting logs during integration work. Source is private.',
+    highlights: ['Displayed request and response details in the browser.', 'Included filtering and log export for integration development.'],
+    tags: ['JavaScript', 'Odoo', 'Chrome MV3']
   }
-});
+];
 
-function applyTheme(theme) {
-  const dark = theme === 'dark';
-  document.body.classList.toggle('dark', dark);
-  themeButton.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
-  themeButton.setAttribute('title', dark ? 'Switch to light theme' : 'Switch to dark theme');
-}
-
-try {
-  applyTheme(localStorage.getItem('portfolio-theme') || 'light');
-} catch {
-  applyTheme('light');
-}
-
-themeButton.addEventListener('click', () => {
-  const theme = document.body.classList.contains('dark') ? 'light' : 'dark';
-  applyTheme(theme);
-  try {
-    localStorage.setItem('portfolio-theme', theme);
-  } catch {
-    // The theme still works for this visit when storage is unavailable.
-  }
-});
-
-document.getElementById('year').textContent = String(new Date().getFullYear());
-
+const cards = document.querySelector('#showcase-cards');
+const showcaseOrder = [0, 2, 3, 4, 5, 1];
+const dialog = document.querySelector('#project-dialog');
+const pauseButton = document.querySelector('#pause');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
-const cards = document.querySelectorAll('.project, .expertise-grid article');
-const scene = document.querySelector('.mascot-scene');
+let current = 0;
+let paused = reducedMotion.matches;
+let interacting = false;
+let focusWithin = false;
+let timer;
+let lastTrigger;
 
-// Pointer effects are limited to devices with a precise pointing device.
-function canAnimatePointer() {
-  return finePointer.matches && !reducedMotion.matches;
+function showProject(project, trigger) {
+  lastTrigger = trigger;
+  document.querySelector('#dialog-image').src = 'assets/' + project.id + '.svg';
+  document.querySelector('#dialog-category').textContent = project.category;
+  document.querySelector('#dialog-title').textContent = project.name;
+  document.querySelector('#dialog-description').textContent = project.description;
+  const highlights = document.querySelector('#dialog-highlights');
+  highlights.replaceChildren(...project.highlights.map(highlight => {
+    const item = document.createElement('li');
+    item.textContent = highlight;
+    return item;
+  }));
+  const tags = document.querySelector('#dialog-tags');
+  tags.replaceChildren(...project.tags.map(tag => {
+    const span = document.createElement('span');
+    span.textContent = tag;
+    return span;
+  }));
+  const linkArea = document.querySelector('#dialog-link');
+  linkArea.replaceChildren();
+  if (project.link) {
+    const link = document.createElement('a');
+    link.className = 'button dark-button';
+    link.href = project.link;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = project.linkLabel + ' ↗';
+    linkArea.append(link);
+  }
+  dialog.showModal();
+  stopTimer();
 }
 
-cards.forEach(card => {
-  card.addEventListener('pointermove', event => {
-    if (!canAnimatePointer()) return;
-    const bounds = card.getBoundingClientRect();
-    const x = (event.clientX - bounds.left) / bounds.width;
-    const y = (event.clientY - bounds.top) / bounds.height;
-    card.style.setProperty('--pointer-x', `${x * 100}%`);
-    card.style.setProperty('--pointer-y', `${y * 100}%`);
-    card.style.setProperty('--tilt-x', `${(0.5 - y) * 5}deg`);
-    card.style.setProperty('--tilt-y', `${(x - 0.5) * 5}deg`);
-  });
-  card.addEventListener('pointerleave', () => {
-    ['--pointer-x', '--pointer-y', '--tilt-x', '--tilt-y'].forEach(name => card.style.removeProperty(name));
-  });
-});
-
-scene.addEventListener('pointermove', event => {
-  if (!canAnimatePointer()) return;
-  const bounds = scene.getBoundingClientRect();
-  scene.style.setProperty('--scene-x', `${((event.clientX - bounds.left) / bounds.width - 0.5) * 14}px`);
-  scene.style.setProperty('--scene-y', `${((event.clientY - bounds.top) / bounds.height - 0.5) * 12}px`);
-});
-scene.addEventListener('pointerleave', () => {
-  scene.style.removeProperty('--scene-x');
-  scene.style.removeProperty('--scene-y');
-});
-
-// Only content below the initial viewport is hidden for a scroll reveal.
-if ('IntersectionObserver' in window && !reducedMotion.matches) {
-  const revealObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('revealed');
-      entry.target.classList.remove('awaiting-reveal');
-      revealObserver.unobserve(entry.target);
-    });
-  }, { threshold: 0.08 });
-
-  document.querySelectorAll('.section-heading, .project, .expertise-grid article, .questions-grid article, .contact-inner').forEach((item, index) => {
-    if (item.getBoundingClientRect().top > window.innerHeight) {
-      item.style.setProperty('--reveal-delay', `${(index % 3) * 65}ms`);
-      item.classList.add('awaiting-reveal');
-      revealObserver.observe(item);
-    }
-  });
+function renderShowcase() {
+  cards.replaceChildren();
+  for (const [offset, position] of [[-1, 'left'], [0, 'center'], [1, 'right']]) {
+    const index = (current + offset + projects.length) % projects.length;
+    const project = projects[showcaseOrder[index]];
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'show-card ' + position;
+    button.setAttribute('aria-label', 'View ' + project.name + ' details');
+    button.innerHTML = '<img src="assets/' + project.id + '.svg" alt="">' +
+      '<span class="art-label"><span>Ijaz.dev</span><span>0' + (showcaseOrder[index] + 1) + '</span></span>' +
+      '<span class="art-foot"><span>' + project.short + '</span><span aria-hidden="true">↗</span></span>';
+    button.addEventListener('click', () => showProject(project, button));
+    cards.append(button);
+  }
+  document.querySelector('#showcase-label').textContent = projects[showcaseOrder[current]].short;
 }
 
-const progress = document.querySelector('.scroll-progress');
-const sectionLinks = [...navigation.querySelectorAll('a')];
-const sections = [...document.querySelectorAll('main section[id]')];
-let scrollFrame = 0;
-
-function updateScroll() {
-  const distance = document.documentElement.scrollHeight - window.innerHeight;
-  progress.style.transform = `scaleX(${distance > 0 ? window.scrollY / distance : 0})`;
-  const current = sections.filter(section => section.getBoundingClientRect().top <= 120).at(-1);
-  sectionLinks.forEach(link => {
-    if (current && link.hash === `#${current.id}`) {
-      link.setAttribute('aria-current', 'location');
-    } else {
-      link.removeAttribute('aria-current');
-    }
-  });
-  scrollFrame = 0;
+function stopTimer() {
+  window.clearInterval(timer);
+}
+function startTimer() {
+  stopTimer();
+  if (!paused && !interacting && !focusWithin && !document.hidden && !dialog.open) {
+    timer = window.setInterval(() => changeProject(1), 6500);
+  }
+}
+function updatePause() {
+  pauseButton.textContent = paused ? '▶' : 'Ⅱ';
+  pauseButton.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
+  pauseButton.setAttribute('aria-pressed', String(paused));
+}
+function changeProject(direction) {
+  current = (current + direction + projects.length) % projects.length;
+  renderShowcase();
+  startTimer();
 }
 
+document.querySelectorAll('.project-card').forEach(button => {
+  const project = projects.find(item => item.id === button.dataset.project);
+  if (project) button.addEventListener('click', () => showProject(project, button));
+});
+
+document.querySelector('#prev').addEventListener('click', () => changeProject(-1));
+document.querySelector('#next').addEventListener('click', () => changeProject(1));
+pauseButton.addEventListener('click', () => {
+  paused = !paused;
+  updatePause();
+  startTimer();
+});
+const showcase = document.querySelector('.showcase');
+showcase.addEventListener('pointerenter', () => { interacting = true; stopTimer(); });
+showcase.addEventListener('pointerleave', () => { interacting = false; startTimer(); });
+showcase.addEventListener('focusin', () => { focusWithin = true; stopTimer(); });
+showcase.addEventListener('focusout', event => {
+  if (!showcase.contains(event.relatedTarget)) { focusWithin = false; startTimer(); }
+});
+document.addEventListener('visibilitychange', startTimer);
+reducedMotion.addEventListener('change', () => {
+  if (reducedMotion.matches) paused = true;
+  updatePause();
+  startTimer();
+});
+document.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
+dialog.addEventListener('click', event => {
+  if (event.target === dialog) dialog.close();
+});
+dialog.addEventListener('close', () => {
+  if (lastTrigger && document.contains(lastTrigger)) lastTrigger.focus();
+  startTimer();
+});
+
+const floatingNav = document.querySelector('.floating-nav');
+const navLinks = [...floatingNav.querySelectorAll('a')];
+const sections = navLinks.map(link => document.querySelector(link.getAttribute('href')));
+let scrollPending = false;
+function updateNavigation() {
+  const heroBottom = document.querySelector('.hero').getBoundingClientRect().bottom;
+  floatingNav.hidden = heroBottom > 80;
+  let active = 0;
+  sections.forEach((section, index) => {
+    if (section.getBoundingClientRect().top < window.innerHeight * .42) active = index;
+  });
+  navLinks.forEach((link, index) => {
+    link.classList.toggle('active', index === active);
+    if (index === active) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+  scrollPending = false;
+}
 window.addEventListener('scroll', () => {
-  if (!scrollFrame) scrollFrame = window.requestAnimationFrame(updateScroll);
+  if (!scrollPending) {
+    scrollPending = true;
+    window.requestAnimationFrame(updateNavigation);
+  }
 }, { passive: true });
-window.addEventListener('resize', updateScroll);
-updateScroll();
+window.addEventListener('resize', updateNavigation);
+document.querySelector('#year').textContent = new Date().getFullYear();
+renderShowcase();
+updatePause();
+updateNavigation();
+startTimer();
