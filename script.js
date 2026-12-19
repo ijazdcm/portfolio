@@ -184,3 +184,17 @@ renderShowcase();
 updatePause();
 updateNavigation();
 startTimer();
+
+// Configure the public WhatsApp number in index.html using international digits only.
+const whatsappButton = document.querySelector('[data-whatsapp-number]');
+const whatsappNumber = whatsappButton?.dataset.whatsappNumber.trim();
+if (whatsappButton && /^[1-9]\d{7,14}$/.test(whatsappNumber)) {
+  const link = document.createElement('a');
+  link.className = whatsappButton.className;
+  link.href = 'https://wa.me/' + whatsappNumber;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.setAttribute('aria-label', 'Contact me on WhatsApp');
+  link.innerHTML = whatsappButton.innerHTML;
+  whatsappButton.replaceWith(link);
+}

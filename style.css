@@ -273,3 +273,6 @@ dialog::backdrop { background: #102b27a8; backdrop-filter: blur(4px); }
   .quick-bubble svg { width: 18px; height: 18px; }
   .whatsapp-bubble svg { width: 24px; height: 24px; }
 }
+
+.whatsapp-bubble:disabled { opacity: .65; cursor: not-allowed; }
+.whatsapp-bubble:disabled:hover { transform: none; box-shadow: 0 4px 14px #10342f24; }
